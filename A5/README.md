@@ -1,6 +1,6 @@
 # PlanBee | Assignment 5
 
-PlanBee is an English-language mobile web prototype. Use it to plan a city trip with friends and change plans on the go. It builds on the [A4 prototype](../A4/README.md) and [three A2 tasks](../A2/HCI-Assignment-2.pdf) (page 4).
+PlanBee is a mobile web prototype. Use it to plan a city trip with friends and change plans on the go. It builds on the [A4 prototype](../A4/README.md) and [three A2 tasks](../A2/HCI-Assignment-2.pdf) (page 4).
 
 ## Run locally
 
@@ -22,8 +22,6 @@ npm test -- --workers=3
 ```
 
 ## Reviewer tasks
-
-Keep this guide separate from the participant tasks in the [test protocol](usability-test/Test-Protocol.pdf).
 
 ### Task 1 | Check a ticket and route
 
