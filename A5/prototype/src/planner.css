@@ -1,0 +1,834 @@
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.wizard,
+.itinerary {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  color: #1f1f1f;
+}
+.wizard header {
+  border-bottom: 1px solid var(--line);
+  height: 77px;
+}
+.wizard section {
+  flex: 1;
+  padding: 34px 20px;
+}
+.wizard :is(h1, h2) {
+  letter-spacing: -0.03em;
+  font-weight: 550;
+  line-height: 1.2;
+}
+.wizard h1 {
+  font-size: 27px;
+}
+.wizard section > p,
+.popup p,
+.drawer p {
+  font-weight: 400;
+  color: #626262;
+  margin: 14px 0;
+}
+.wizard :is(section, .part, .pref) > small,
+.planHead small,
+.tripcode small {
+  font-size: 12px;
+  letter-spacing: 0.13em;
+  color: #777;
+  text-transform: uppercase;
+  margin: 0 0 15px;
+}
+.planHead {
+  text-align: center;
+  font-size: 14px;
+  font-weight: 500;
+}
+.planHead small {
+  font-size: 11px;
+  margin: 0 0 4px;
+}
+.planHead button,
+.planHead .homeLink {
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  top: 20px;
+  background: transparent;
+}
+.nextBar {
+  padding: 16px 20px max(16px, env(safe-area-inset-bottom));
+  background: #fff;
+  border-top: 1px solid var(--line);
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+  margin-top: auto;
+}
+.nextBar .primary,
+.popup .primary,
+.drawer .primary {
+  margin: 0;
+  min-height: 54px;
+  font-weight: 500;
+  font-size: 16px;
+}
+.nextBar .primary:disabled {
+  opacity: 1;
+  background: #ececec;
+  color: #797979;
+}
+.planner {
+  background: white;
+}
+.planner section {
+  padding: 0 20px;
+}
+.part {
+  padding: 34px 0 36px;
+  border-bottom: 1px solid #e8e8e8;
+  position: relative;
+}
+.part:first-child {
+  padding-bottom: 44px;
+  z-index: 2;
+}
+.part h1 {
+  font-size: clamp(23px, 7.44vw, 28px);
+}
+.part h2 {
+  font-size: 24px;
+  margin: 0 0 19px;
+}
+.part input {
+  height: 56px;
+  border-radius: 16px;
+  margin: 20px 0 12px;
+  font-weight: 400;
+}
+.cityInput {
+  position: relative;
+}
+.cityInput input {
+  padding-left: 48px;
+}
+.cityInput > img {
+  position: absolute;
+  top: 17px;
+  left: 16px;
+}
+.matches {
+  position: absolute;
+  top: 60px;
+  background: white;
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 12px 26px #201f1d15;
+  max-height: 210px;
+  overflow: auto;
+}
+.matches button,
+.matches p {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 13px 15px;
+}
+.matches button:hover,
+.matches button:focus-visible {
+  background: var(--pale);
+}
+.popular,
+.chips,
+.pref > div,
+.line,
+.person strong,
+.beeHint {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.popular {
+  gap: 5px;
+  font-size: 12px;
+  color: #777;
+  flex-wrap: wrap;
+  font-weight: 400;
+}
+.popular button,
+.chips button,
+.outline,
+.party,
+.pref button,
+.person button,
+.days button,
+.tripActions > * {
+  border: 1px solid #ddd;
+  background: white;
+  border-radius: 15px;
+  color: #191919;
+  font-weight: 500;
+}
+.popular button {
+  padding: 5px 10px;
+}
+.part .calendar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  float: right;
+  border: 1px solid #ddd;
+  margin-top: 8px;
+}
+.part:nth-child(2) h2 {
+  margin-bottom: 7px;
+  font-size: clamp(18px, 6vw, 23px);
+}
+.part p {
+  font-size: 13px;
+  color: #777;
+  font-weight: 400;
+}
+.counter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 17px;
+  background: #f5f5f5;
+  border-radius: 16px;
+  padding: 8px;
+  font-size: 22px;
+}
+.counter button {
+  background: #fff;
+  box-shadow: 0 1px 3px #0002;
+  border-radius: 12px;
+  width: 44px;
+  height: 44px;
+}
+.counter small {
+  display: inline;
+  margin-left: 6px;
+  font-size: 13px;
+}
+.chips {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.chips button {
+  border-radius: 22px;
+  padding: 9px 15px;
+  min-height: 38px;
+  font-size: 13px;
+}
+.chips span {
+  margin-right: 8px;
+}
+.chips .more {
+  border: 1px dashed #aaa;
+  background: #eee;
+  min-width: 145px;
+  text-align: left;
+}
+.part em {
+  float: right;
+  font-size: 10px;
+  letter-spacing: 0.07em;
+  padding: 4px 11px;
+  background: #eee;
+  border-radius: 14px;
+  font-style: normal;
+}
+.saveDraft {
+  text-decoration: underline;
+  padding: 8px 0;
+}
+.outline {
+  width: 100%;
+  min-height: 48px;
+  margin: 8px 0;
+}
+.chips button[aria-pressed='true'],
+.pref button[aria-pressed='true'],
+.days button[aria-pressed='true'],
+.pick button[aria-pressed='true'],
+.tripActions button:last-child {
+  background: var(--honey);
+  border-color: var(--honey);
+}
+.wizard .party {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 14px;
+  padding: 17px 18px;
+  font-size: 17px;
+  height: 84px;
+  margin: 12px 0;
+  position: relative;
+}
+.party small {
+  font-size: 13px;
+  margin-top: 4px;
+}
+.party[aria-pressed='true'] {
+  border-color: #eaa21e;
+  background: #fff7e2;
+}
+.party[aria-pressed='true']:after {
+  content: '';
+  position: absolute;
+  left: 24px;
+  width: 10px;
+  height: 10px;
+  background: #222;
+  border-radius: 50%;
+}
+.wizard h1 + .party {
+  margin-top: 24px;
+}
+dialog {
+  color: inherit;
+  border: 0;
+  border-radius: 24px;
+  width: min(335px, 92vw);
+  padding: 0;
+  max-height: 92dvh;
+  background: white;
+}
+dialog::backdrop {
+  background: #19191966;
+}
+dialog > div {
+  padding: 32px 22px;
+  position: relative;
+}
+dialog h2 {
+  font-size: 22px;
+  margin: 0 0 12px;
+}
+.drawer {
+  border-radius: 24px 24px 0 0;
+  margin: auto auto 0;
+  width: min(100%, 480px);
+  max-width: 100%;
+}
+.drawer > div {
+  padding: 50px 20px 32px;
+}
+.drawer > div:before {
+  content: '';
+  position: absolute;
+  width: 40px;
+  height: 4px;
+  border-radius: 3px;
+  background: #ddd;
+  top: 32px;
+  left: calc(50% - 20px);
+}
+.drawer .primary,
+.popup .primary {
+  margin-top: 22px;
+}
+.dismiss {
+  position: absolute;
+  right: 13px;
+  top: 12px;
+  background: #f3f3f3;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  font-size: 20px;
+}
+.drawer .dismiss {
+  top: 48px;
+}
+.popup {
+  text-align: center;
+}
+.pair {
+  min-height: 60px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.pair img + img {
+  transform: scaleX(-1);
+}
+.tripcode {
+  background: var(--pale);
+  border: 1px dashed #aaa;
+  border-radius: 15px;
+  padding: 14px;
+  width: 100%;
+  font-size: 25px;
+  letter-spacing: 0.23em;
+  font-weight: 650;
+  text-align: center;
+  margin: 20px 0;
+  user-select: text;
+}
+.tripcode small {
+  margin: 0 0 3px;
+  font-size: 11px;
+}
+.line {
+  margin: 13px 0;
+  gap: 12px;
+  font-size: 15px;
+}
+.line small {
+  margin: 0 0 0 auto;
+  font-size: 13px;
+}
+.line b,
+.person b,
+.marker {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  background: #dff3ff;
+  font-weight: 500;
+}
+.pref {
+  margin-top: 43px;
+}
+.pref p {
+  font-weight: 400;
+  margin: 12px 0 18px;
+}
+.pref button {
+  min-height: 44px;
+  flex: 1;
+  padding: 0 4px;
+  font-size: 13px;
+}
+.person {
+  padding: 14px 17px;
+  border-radius: 17px;
+  border: 1px solid #dedede;
+  background: white;
+  margin: 16px 0;
+}
+p + .person {
+  margin-top: 40px;
+}
+.person strong {
+  font-size: 16px;
+  gap: 12px;
+}
+.person button {
+  margin-left: auto;
+  font-size: 13px;
+  padding: 7px 16px;
+}
+.person dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 14px 0 6px;
+}
+.person dt {
+  font-size: 13px;
+  color: #606060;
+  font-weight: 400;
+}
+.person dd {
+  margin: 0;
+}
+.beeHint {
+  gap: 14px;
+  margin-top: 35px;
+  font-weight: 400;
+}
+.loading {
+  position: relative;
+  height: 100%;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  justify-items: center;
+}
+.loading > img {
+  margin-bottom: 20px;
+}
+.loading progress {
+  margin: 32px 0 12px;
+  accent-color: #ff9f0c;
+  width: 100%;
+  height: 13px;
+}
+.loading div {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+}
+.pick {
+  gap: 8px;
+}
+.pick span {
+  margin-right: auto;
+}
+.pick > button:first-of-type {
+  border-radius: 50%;
+  border: 1px solid #ddd;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  font-size: 18px;
+}
+.included {
+  border-radius: 16px;
+  background: #fff6df;
+  padding: 14px;
+  margin-top: 16px;
+}
+.included div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.included button {
+  width: 33px;
+  height: 33px;
+  font-size: 20px;
+}
+.tripTitle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px 18px;
+  min-height: 80px;
+}
+.tripTitle h1 {
+  font-size: 20px;
+}
+.tripTitle button:first-child {
+  display: grid;
+  place-items: center;
+  border: 1px solid #ddd;
+  border-radius: 14px;
+  background: white;
+  min-width: 40px;
+  height: 40px;
+  font-size: 22px;
+}
+.tripTitle > a[aria-label="Bee Assistant"] {
+  margin-left: auto;
+}
+.routeMap {
+  position: relative;
+  margin: 0 20px;
+  aspect-ratio: 335/174;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #eee;
+}
+.routeMap img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.routeMap button {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  width: 27px;
+  height: 27px;
+  background: #151515;
+  color: white;
+  border: 1px solid;
+  font-size: 13px;
+}
+.routeMap span,
+.routeMap small {
+  position: absolute;
+  padding: 2px 6px;
+  border-radius: 10px;
+  font-size: 10px;
+}
+.routeMap span {
+  top: 7px;
+  left: 7px;
+  background: var(--honey);
+}
+.routeMap small {
+  bottom: 2px;
+  right: 4px;
+  background: white;
+  font-size: 9px;
+}
+.drawer .routeMap {
+  margin: 18px 0;
+}
+.switch,
+.days,
+.tripActions,
+.actions,
+.leg {
+  display: flex;
+  align-items: center;
+}
+.switch,
+.days {
+  margin: 10px 20px 0;
+}
+.switch button {
+  flex: 1;
+  height: 46px;
+  color: #727272;
+  border-bottom: 1px solid #ddd;
+  font-weight: 600;
+}
+.switch button[aria-pressed='true'] {
+  color: #161616;
+  border-bottom: 2px solid orange;
+}
+.days {
+  gap: 7px;
+  overflow: auto;
+  padding: 6px 0 12px;
+  scrollbar-width: none;
+}
+.days button {
+  min-width: 60px;
+  height: 34px;
+  font-size: 12px;
+  border-radius: 14px;
+}
+.dayDate {
+  margin: 0 20px 12px;
+  color: #625b52;
+}
+.timeline {
+  margin: 0 20px 26px;
+}
+.visit {
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  position: relative;
+  min-height: 100px;
+  padding-bottom: 5px;
+}
+.visit > div:first-child {
+  font-size: 12px;
+  font-weight: 600;
+  padding-top: 12px;
+}
+.visit > div:first-child:after {
+  content: '';
+  position: absolute;
+  left: 43px;
+  top: 14px;
+  background: #ff9800;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+.visitCard {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: white;
+  border: 1px solid #e9e1d7;
+  border-radius: 15px;
+  min-height: 85px;
+  padding: 10px;
+  position: relative;
+}
+.visitCard .crop,
+.marker {
+  width: 63px;
+  height: 63px;
+  border-radius: 11px;
+  flex: none;
+  background: var(--pale);
+}
+.visitCard strong {
+  font-weight: 600;
+}
+.visitCard small {
+  font-size: 11px;
+}
+.visitCard button,
+.actions button,
+.move {
+  background: var(--pale);
+  border-radius: 18px;
+  min-width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  margin-left: auto;
+}
+.move {
+  margin: 12px 0 0 -12px;
+  width: 53px;
+  font-size: 11px;
+}
+.actions {
+  justify-content: end;
+  gap: 6px;
+  margin: 4px 0;
+}
+.actions button {
+  margin: 0;
+  padding: 0 10px;
+}
+.leg {
+  gap: 6px;
+  padding: 8px 5px;
+  width: 100%;
+  font-size: 11px;
+}
+.leg img + img {
+  margin-left: auto;
+}
+.tripActions {
+  gap: 8px;
+}
+.tripActions > * {
+  display: grid;
+  place-items: center;
+  min-height: 50px;
+  flex: 1;
+}
+.tripActions a {
+  flex: 2;
+}
+@media (max-width: 365px) {
+  .part h2 {
+    font-size: 20px;
+  }
+  .visitCard .crop,
+  .marker {
+    width: 40px;
+    height: 40px;
+  }
+  .visitCard {
+    padding: 7px;
+    gap: 5px;
+  }
+  .tripActions {
+    font-size: 12px;
+  }
+  .pref button {
+    font-size: 11px;
+  }
+  .popular {
+    font-size: 11px;
+  }
+  .popular button {
+    padding: 4px 7px;
+  }
+  .chips {
+    gap: 6px;
+  }
+  .chips button {
+    padding: 8px;
+  }
+  .leg {
+    font-size: 10px;
+    gap: 3px;
+  }
+}
+.dailyBudget {
+  margin: 0 20px 14px;
+  padding: 12px 14px;
+  background: #fff3d6;
+  border-radius: 15px;
+  font-size: 13px;
+}
+.dailyBudget div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: 4px;
+}
+.dailyBudget small[role='alert'] {
+  color: #923d15;
+  font-weight: 600;
+}
+
+.inviteFriends {
+  width: 100%;
+  padding: 13px;
+  margin: 6px 0 12px;
+}
+.inviteList {
+  margin: 18px 0;
+  display: grid;
+  gap: 8px;
+}
+.inviteList button {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 12px;
+}
+.inviteList b,
+.inviteList i {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #dff3ff;
+}
+.inviteList small {
+  display: block;
+  color: #575757;
+  font-size: 12px;
+  margin: 2px 0 0;
+}
+.inviteList i {
+  margin-left: auto;
+  background: white;
+  border: 1px solid var(--line);
+  font-size: 18px;
+  font-style: normal;
+  width: 27px;
+  height: 27px;
+}
+.inviteList button[aria-pressed='true'] {
+  border-color: var(--honey);
+  background: var(--cream);
+}
+.inviteList button[aria-pressed='true'] i {
+  background: var(--honey);
+  border-color: var(--honey);
+}
+
+.included > p {
+  font-size: 13px;
+  font-weight: 400;
+  color: #5e5546;
+  margin: 8px 0 12px;
+}
+.visitCard .pickSource {
+  display: block;
+  width: fit-content;
+  color: #594212;
+  background: var(--pale);
+  border-radius: 8px;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.5;
+  padding: 1px 7px;
+  margin: 0 0 4px;
+}

@@ -1,0 +1,316 @@
+body:has(.travelPanel[open]) main {
+  overflow: hidden;
+}
+.travelPanel {
+  width: min(100%, 480px);
+  max-width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: auto;
+  border-radius: 0;
+  background: var(--cream);
+  overscroll-behavior: contain;
+  color: #201f1d;
+}
+.travelPanel::backdrop {
+  background: transparent;
+}
+.travelPanel > div {
+  padding: env(safe-area-inset-top) 0 max(23px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+.travelPanel > div > * {
+  flex: none;
+}
+.travelPanel header {
+  padding: 0 68px 0 73px;
+  font-size: 21px;
+  justify-content: start;
+  margin-bottom: 4px;
+}
+.travelPanel header button {
+  display: grid;
+  place-items: center;
+}
+.travelPanel button {
+  font-weight: 600;
+}
+.travelPanel footer {
+  margin: auto 20px 0;
+  padding-top: 24px;
+}
+.travelPanel footer button,
+.travelPanel .changeTarget {
+  min-height: 50px;
+  margin: 0;
+  padding: 10px;
+  border-radius: 15px;
+}
+.travelPanel footer .outline {
+  margin-bottom: 26px;
+}
+.travelPanel .routeMap button:disabled {
+  opacity: 1;
+  cursor: default;
+}
+.travelPanel .routeMap button[data-endpoint='to'] {
+  background: var(--honey);
+  color: #191919;
+}
+.travelPanel .routeMap button[data-endpoint='other'] {
+  background: #494949;
+}
+.travelPanel small {
+  color: #67625d;
+}
+.travelPanel .pass,
+.endpoints,
+.journeyInfo,
+.destinations button {
+  border: 1px solid #e7e1d9;
+  background: white;
+  border-radius: 18px;
+}
+.travelPanel .pass {
+  margin: 7px 20px 0;
+  overflow: hidden;
+  min-height: 600px;
+}
+.travelPanel h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+.pass h2 {
+  background: var(--pale);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 19px;
+  height: 70px;
+}
+.passContent {
+  padding: 0 19px 24px;
+}
+.passContent h1 {
+  font-size: 23px;
+  font-weight: 600;
+  padding: 21px 0;
+  min-height: 95px;
+  border-bottom: 1px solid #ebe5db;
+}
+.passInfo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px 12px;
+  min-height: 157px;
+  padding: 18px 0;
+  border-bottom: 1px solid #ebe5db;
+  font-size: 16px;
+  font-weight: 600;
+}
+.passInfo div:last-child {
+  grid-column: span 2;
+}
+.passInfo small {
+  margin-bottom: 3px;
+  font-weight: 500;
+}
+.pass strong,
+.journeyInfo strong {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  margin: 17px 0 14px;
+}
+.travelIcon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  background: var(--pale);
+  border-radius: 50%;
+}
+.pass p {
+  color: #67625d;
+}
+.sampleCode {
+  text-align: center;
+  font-weight: 600;
+  margin-top: 36px;
+}
+.sampleCode div {
+  height: 63px;
+  margin: 0 3px 12px;
+  position: relative;
+}
+.sampleCode i {
+  position: absolute;
+  background: currentColor;
+  height: 100%;
+}
+.sampleCode small {
+  margin-top: 13px;
+  font-weight: 500;
+}
+.endpoints {
+  margin: 17px 20px 0;
+  min-height: 136px;
+  padding: 13px 10px 0 53px;
+  font-size: 16px;
+  font-weight: 600;
+}
+.endpoints div {
+  position: relative;
+  min-height: 60px;
+}
+.endpoints div:first-child:before {
+  content: '';
+  position: absolute;
+  left: -23px;
+  top: 20px;
+  bottom: -20px;
+  width: 2px;
+  background: #dcc9a2;
+}
+.endpoints div:after {
+  content: '';
+  position: absolute;
+  left: -31px;
+  top: 12px;
+  border-radius: 50%;
+  border: 5px solid #201f1d;
+  width: 6px;
+  height: 6px;
+  background: white;
+}
+.endpoints div:last-child:after {
+  border-color: var(--honey);
+}
+.endpoints small {
+  font-weight: 500;
+}
+.journeyInfo {
+  margin: 19px 20px 0;
+  min-height: 166px;
+  padding: 15px 16px 13px;
+  display: flex;
+  flex-direction: column;
+}
+.journeyInfo strong {
+  font-size: 17px;
+  gap: 12px;
+  margin: 0 0 13px;
+}
+.journeyInfo small {
+  margin-top: auto;
+  padding-top: 14px;
+}
+.travelPanel .changeTarget {
+  margin: 20px 20px 0;
+  width: auto;
+}
+.journeyInfo.guiding {
+  margin-top: 16px;
+  min-height: 196px;
+  padding: 18px 17px;
+}
+.guiding strong {
+  margin: 19px 0 16px;
+}
+.routeProgress {
+  display: flex;
+  gap: 5px;
+}
+.routeProgress i {
+  height: 5px;
+  border-radius: 4px;
+  flex: 1;
+  background: #efebe6;
+}
+.routeProgress i.done {
+  background: var(--honey);
+}
+.destinations {
+  padding: 3px 20px 0;
+}
+.destinations small {
+  font-size: 13px;
+}
+.destinations h1 {
+  font-size: 20px;
+  margin-top: 5px;
+  padding-bottom: 27px;
+  border-bottom: 1px solid #e7e1d9;
+}
+.destinations h2 {
+  margin: 20px 0 15px;
+  font-size: 16px;
+}
+.destinations button {
+  display: flex;
+  width: 100%;
+  text-align: left;
+  align-items: center;
+  min-height: 62px;
+  padding: 8px 16px 8px 11px;
+  gap: 13px;
+  margin-bottom: 9px;
+}
+.destinations button:disabled {
+  cursor: default;
+  color: #67625d;
+}
+.destinations button span:last-child {
+  margin-left: auto;
+  font-size: 21px;
+}
+@media (max-height: 730px) {
+  .travelPanel .pass {
+    min-height: 0;
+  }
+  .travelPanel footer {
+    position: sticky;
+    bottom: 0;
+    background: var(--cream);
+    padding: 10px 0;
+  }
+  .travelPanel footer .outline {
+    margin-bottom: 10px;
+  }
+  .travelPanel > div {
+    padding-bottom: 0;
+  }
+  .travelPanel .passContent h1 {
+    min-height: 0;
+  }
+  .passInfo {
+    min-height: 0;
+    gap: 14px;
+  }
+  .sampleCode {
+    margin-top: 16px;
+  }
+}
+@media (max-width: 350px) {
+  .travelPanel header {
+    font-size: 18px;
+  }
+  .passContent {
+    padding-inline: 14px;
+  }
+  .endpoints {
+    font-size: 14px;
+  }
+}
+
+.endpoints small,
+.passInfo small,
+.destinations small {
+  margin-top: 0;
+}

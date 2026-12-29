@@ -1,0 +1,320 @@
+.changes {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--cream);
+}
+.changes header,
+.assistantTitle {
+  border-bottom: 1px solid var(--line);
+  flex-shrink: 0;
+}
+.changes section {
+  flex: 1;
+  padding: 20px 20px 4px;
+}
+.changes h2,
+.assistantTitle,
+.split,
+.voteLine,
+.tripNotice,
+.changeContext {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.changes h2 {
+  margin: 0 0 14px;
+  font-size: 21px;
+  letter-spacing: -0.02em;
+}
+.changes .nextBar {
+  padding-top: 10px;
+  background: var(--cream);
+  border: 0;
+}
+.changes .nextBar button {
+  margin: 0;
+  font-size: 14px;
+}
+.changeContext {
+  flex-direction: column;
+  align-items: stretch;
+  margin: 6px 0 14px;
+}
+.changeContext select {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 10px 12px;
+  font-size: 13px;
+  border-radius: 12px;
+  background: white;
+  text-overflow: ellipsis;
+}
+
+.problemGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.problemGrid button,
+.suggestion {
+  background: #fafafa;
+  border: 1px solid #dcdcdc;
+  border-radius: 17px;
+}
+.problemGrid button {
+  min-height: 110px;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 3px;
+  padding: 8px 3px;
+}
+.problemGrid strong {
+  font-size: 16px;
+  font-weight: 600;
+}
+.problemGrid small {
+  margin: 0;
+}
+.problemGrid button:last-child {
+  grid-column: span 2;
+}
+.artwork {
+  display: block;
+  width: 40px;
+  height: 40px;
+  position: relative;
+}
+.artwork span {
+  position: absolute;
+}
+.artwork img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.suggestLabel {
+  font-size: 11px;
+  text-transform: uppercase;
+  font-weight: 600;
+  margin: 24px 0 16px;
+}
+.suggestion {
+  padding: 16px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  min-height: 174px;
+}
+.suggestion strong {
+  font-size: 17px;
+  font-weight: 600;
+}
+.suggestion p {
+  font-weight: 400;
+  color: #555;
+  margin: 8px 0 18px;
+}
+.suggestion button {
+  background: var(--honey);
+  min-height: 40px;
+  border-radius: 14px;
+  padding: 8px 16px;
+  margin-top: auto;
+}
+.fullChange {
+  position: fixed;
+  inset: 0;
+  max-width: 480px;
+  margin: auto;
+  z-index: 10;
+  overflow: auto;
+}
+.changeChat {
+  text-align: left;
+  min-height: 0;
+}
+.changeChat .changeContext {
+  margin: 12px 20px 0;
+}
+.assistantTitle {
+  padding: 13px 20px;
+  min-height: 75px;
+}
+.assistantTitle strong {
+  font-size: 16px;
+  font-weight: 600;
+  flex: 1;
+}
+.assistantTitle button,
+.split button,
+.beeActions button {
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 14px;
+  padding: 8px 12px;
+  min-height: 36px;
+  font-size: 13px;
+}
+.assistantTitle button:last-of-type {
+  font-size: 20px;
+  line-height: 1;
+  padding: 0;
+  width: 36px;
+}
+.changeChat .messages {
+  padding: 20px;
+  min-height: 0;
+  overflow: auto;
+}
+.changeChat .messages p {
+  margin: 0 0 14px;
+  white-space: pre-line;
+  max-width: 94%;
+  color: #191919;
+}
+.changeChat .messages p.question {
+  margin-left: auto;
+  background: var(--honey);
+}
+.changeChat .messages > .quickPrompts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0;
+}
+.changeChat .messages button {
+  min-width: 0;
+  margin: 0;
+  padding: 12px 14px;
+}
+.changeChat .messages > .beeActions {
+  display: grid;
+  gap: 10px;
+}
+.beeActions button.primary {
+  background: var(--honey);
+  border-color: transparent;
+}
+.changeChat form button:first-child {
+  background: transparent;
+  color: #191919;
+}
+.popup:has(.changeChat) > div {
+  padding: 0;
+}
+.popup:has(.changeChat) .dismiss {
+  display: none;
+}
+.popup:has(.changeChat) {
+  background: var(--cream);
+}
+.popup .changeChat {
+  height: min(424px, 89dvh);
+}
+.popup .assistantTitle {
+  padding: 10px 14px;
+  gap: 7px;
+}
+.popup .assistantTitle strong {
+  font-size: 14px;
+}
+.popup .changeChat .messages button {
+  padding: 10px;
+  font-size: 12px;
+}
+.popup .changeChat form {
+  margin: 0 18px 22px;
+  padding: 7px 10px;
+}
+.ballot {
+  text-align: left;
+}
+.ballot h2 {
+  margin: 14px 0 8px;
+}
+.ballot p {
+  margin: 8px 0;
+}
+.proposal {
+  padding: 16px;
+  border-radius: 16px;
+  background: #f6f6f6;
+  margin: 22px 0;
+  overflow-wrap: anywhere;
+}
+.proposal small {
+  margin: 0 0 9px;
+}
+.voteLine,
+.tripNotice {
+  justify-content: space-between;
+}
+.voteLine small {
+  margin: 0;
+}
+.split {
+  margin-top: 12px;
+}
+.split button {
+  flex: 1;
+  min-height: 42px;
+  padding: 6px;
+}
+.tripNotice,
+.restNote {
+  background: var(--pale);
+  border-radius: 14px;
+  margin: 0 20px 14px;
+  padding: 10px 14px;
+  font-size: 13px;
+}
+.tripNotice button,
+.tripNotice b {
+  font-weight: 600;
+  text-decoration: underline;
+  padding: 8px;
+}
+.restNote {
+  margin: 0 0 5px;
+}
+.actions .regenerate {
+  background: #dff3ff;
+  color: #1153a3;
+  font-size: 20px;
+}
+@media (max-width: 355px) {
+  .actions button {
+    padding: 0 7px;
+  }
+  .changes h2 {
+    font-size: 18px;
+  }
+  .popup .assistantTitle {
+    padding: 8px;
+  }
+  .popup .assistantTitle button {
+    padding: 6px;
+  }
+  .popup .assistantTitle strong {
+    font-size: 13px;
+  }
+  .changeChat .messages {
+    padding: 14px;
+  }
+}
+
+.scheduleLink {
+  align-self: flex-start;
+  margin: 0 20px 10px;
+  padding: 8px 0;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

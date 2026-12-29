@@ -1,0 +1,469 @@
+.homeMap {
+  display: block;
+  position: relative;
+}
+.homeMap span {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  padding: 8px 13px;
+  border-radius: 20px;
+  background: white;
+  box-shadow: 0 2px 8px #0002;
+  font-size: 13px;
+  font-weight: 600;
+}
+.lengthButton {
+  font-size: 13px;
+  padding: 5px 0;
+  text-align: left;
+}
+.tripTitle > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.tripTitle > .heart {
+  margin-left: auto;
+  position: static;
+  flex: none;
+}
+.itinerary .switch {
+  background: #fff;
+}
+.itinerary .switch button {
+  color: #696969;
+}
+.itinerary .switch button[aria-pressed='true'] {
+  color: #191919;
+}
+.optimizeButton {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  border-radius: 14px;
+  background: var(--pale);
+  margin: 0 20px 14px;
+  padding: 8px 13px;
+  font-size: 13px;
+}
+.optimizeButton img {
+  width: 26px;
+  height: 24px;
+}
+.previewTrip .timeline {
+  padding-bottom: 16px;
+}
+.previewTrip .tripTitle small {
+  font-size: 12px;
+}
+dialog:has(.tripTool, .placeTool) {
+  background: #fffcf7;
+}
+dialog:has(.tripTool) > div {
+  padding: 20px;
+}
+dialog:has(.placeTool) > div {
+  padding: 29px 20px 20px;
+}
+dialog:has(.placeTool) > div:before {
+  top: 11px;
+}
+dialog:has(.placeTool, .tripTool) .dismiss {
+  display: none;
+}
+.tripTool h2,
+.placeTool h2 {
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+.placeTool h2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+.placeTool h2 small {
+  background: var(--pale);
+  border-radius: 15px;
+  padding: 7px 21px;
+  font-weight: 500;
+  letter-spacing: normal;
+  color: inherit;
+  font-size: 14px;
+  margin: 0;
+}
+.source {
+  display: flex;
+  width: 100%;
+  border: 1px solid #e8dfd3;
+  border-radius: 16px;
+  background: white;
+  margin: 9px 0;
+  align-items: center;
+  padding: 9px 20px 9px 11px;
+  gap: 13px;
+  font-weight: 600;
+  font-size: 16px;
+  text-align: left;
+  min-height: 54px;
+}
+.source span {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--pale);
+}
+.source b {
+  margin-left: auto;
+  font-size: 21px;
+  font-weight: 500;
+}
+.placeTool .cancelTool,
+.tripTool .cancelTool {
+  margin: 11px 0 0;
+  background: var(--pale);
+  border: 0;
+}
+.placeResults {
+  max-height: 46dvh;
+  overflow: auto;
+}
+.placeTool input,
+.exploreMap select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 15px;
+  background: white;
+  font-size: 16px;
+  color: #191919;
+}
+.lengthChoices {
+  display: flex;
+  overflow: auto;
+  gap: 10px;
+  padding-bottom: 10px;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+}
+.lengthChoices button {
+  position: relative;
+  flex: none;
+  width: 144px;
+  height: 61px;
+  border: 1px solid #e8dfd3;
+  border-radius: 16px;
+  background: white;
+  font-size: 13px;
+  scroll-snap-align: start;
+}
+.lengthChoices button:before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 40%;
+  width: 20%;
+  height: 3px;
+  background: var(--honey);
+}
+.lengthChoices button[aria-pressed='true'] {
+  background: var(--pale);
+  border-color: var(--honey);
+}
+.estimate {
+  background: var(--pale);
+  border-radius: 16px;
+  padding: 14px;
+  position: relative;
+  display: grid;
+  gap: 5px;
+}
+.estimate strong {
+  font-size: 16px;
+}
+.estimate b {
+  background: var(--honey);
+  padding: 8px;
+  border-radius: 16px;
+  justify-self: start;
+  font-size: 12px;
+}
+.tripTool ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: stop;
+  max-height: 29dvh;
+  overflow: auto;
+}
+.tripTool li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 0;
+  counter-increment: stop;
+}
+.tripTool li:before {
+  content: counter(stop);
+  background: #263440;
+  color: white;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 25px;
+  height: 25px;
+  font-size: 12px;
+  flex: none;
+}
+.historyItem {
+  position: relative;
+}
+.historyItem .historyCard {
+  width: 100%;
+  text-align: left;
+  padding-right: 48px;
+  gap: 10px;
+}
+.historyItem .historyCard strong {
+  font-weight: 600;
+}
+.historyItem .historyCard small {
+  display: block;
+  font-size: 12px;
+}
+.deleteTrip {
+  position: absolute;
+  right: 4px;
+  top: calc(50% - 22px);
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  color: #ab3131;
+}
+.historyPage h2:first-of-type {
+  margin-top: 24px;
+}
+.primary.danger {
+  background: #af3535;
+  color: white;
+}
+.exploreMap > select {
+  margin: 0 20px 14px;
+  width: calc(100% - 40px);
+}
+.exploreMap section {
+  padding: 18px 20px;
+}
+.exploreMap section select {
+  margin-top: 10px;
+}
+.mapFocus {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.mapFocus .heart {
+  position: static;
+  flex: none;
+}
+.mapFocus h2 {
+  font-size: 21px;
+}
+.exploreMap .primary {
+  margin-top: 12px;
+}
+.exploreMap .routeMap button[aria-pressed='true'] {
+  background: var(--honey);
+  color: #161616;
+  z-index: 1;
+  box-shadow: 0 0 0 4px #ffbf4166;
+}
+.exploreMap .source[aria-pressed='true'] {
+  border-color: var(--honey);
+}
+
+.tripTool {
+  text-align: left;
+}
+.estimate {
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 6px;
+}
+.estimate small {
+  grid-column: 1;
+}
+.estimate b {
+  grid-column: 2;
+  grid-row: 1/3;
+  white-space: nowrap;
+}
+@media (max-width: 355px) {
+  .estimate b {
+    grid-column: 1;
+    grid-row: 3;
+  }
+}
+.memberHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.memberHeading h2 {
+  font-size: 20px;
+  margin: 0;
+}
+.memberHeading .outline {
+  width: auto;
+  padding: 0 12px;
+  min-height: 40px;
+  font-size: 13px;
+}
+.memberSection .person {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  padding: 14px 0 22px;
+  margin: 0 0 12px;
+}
+.memberSection .person b {
+  width: 46px;
+  height: 46px;
+}
+.memberSection .person > small {
+  display: block;
+  color: #575757;
+  font-weight: 400;
+  margin-left: 58px;
+}
+.memberSection {
+  padding: 14px 20px;
+  flex: 1;
+}
+.memberSection + .nextBar {
+  background: var(--cream);
+  border: 0;
+}
+
+.previewDays {
+  display: grid;
+  gap: 6px;
+  max-height: 30dvh;
+  overflow: auto;
+}
+.previewDays details {
+  background: white;
+  border: 1px solid #e8dfd3;
+  border-radius: 14px;
+}
+.previewDays summary {
+  padding: 12px 14px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.previewDays details ol {
+  padding: 0 12px 6px;
+  max-height: none;
+  overflow: visible;
+}
+.shortPreview .lengthWarning {
+  margin: 10px 0 0;
+  background: var(--pale);
+  color: #614009;
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 13px;
+}
+
+.previewTabs {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 15px;
+  background: #f1ece3;
+  margin: 10px 0;
+}
+.previewTabs button {
+  flex: 1;
+  min-height: 38px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.previewTabs button[aria-pressed='true'] {
+  background: white;
+  box-shadow: 0 1px 5px #34240012;
+}
+.pickEditor > div:first-child {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #625b52;
+}
+.pickEditor button,
+.reviewOmitted {
+  font-weight: 600;
+  font-size: 13px;
+  min-height: 39px;
+}
+.pickEditor button {
+  text-decoration: underline;
+}
+.pickChecks {
+  max-height: 28dvh;
+  overflow: auto;
+  border-radius: 14px;
+  border: 1px solid #e8dfd3;
+  background: white;
+}
+.pickChecks label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+.pickChecks label + label {
+  border-top: 1px solid #f1ece3;
+}
+.pickChecks input {
+  appearance: auto;
+  accent-color: #ffbf41;
+  width: 21px;
+  height: 21px;
+  margin: 0;
+  flex: none;
+  cursor: pointer;
+}
+.pickChecks label:has(:checked) {
+  background: #fff7e2;
+}
+.reviewOmitted {
+  background: var(--pale);
+  border-radius: 14px;
+}
+
+.pickChecks label small {
+  margin: 0 0 0 auto;
+  white-space: nowrap;
+  color: #625b52;
+  font-size: 12px;
+}
+.pickChecks label input {
+  flex: none;
+}
+.previewDays .freeDay {
+  padding: 0 14px;
+  margin: 0 0 8px;
+  font-size: 13px;
+}

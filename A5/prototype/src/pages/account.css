@@ -1,0 +1,486 @@
+.avatar {
+  display: block;
+  object-fit: cover;
+  border-radius: 50%;
+  margin: auto;
+  width: 88px;
+  height: 88px;
+}
+.emojiAvatar {
+  display: grid;
+  place-items: center;
+  background: var(--pale);
+  font-size: 52px;
+}
+.profilePage > .avatar {
+  width: 94px;
+  height: 94px;
+  margin: 0 auto 15px;
+}
+.profilePage .myTags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  min-height: 28px;
+}
+.profilePage .myTags span {
+  margin: 0;
+  padding: 6px 11px;
+}
+.profilePage p {
+  margin-bottom: 15px;
+}
+.profilePage .profileLinks {
+  margin-top: 90px;
+}
+.profileLinks small {
+  margin-top: 4px;
+  font-weight: 400;
+}
+.accountPanel,
+.accountPanel section,
+.nameForm {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+.accountPanel section,
+.nameForm {
+  flex: 1;
+  padding: 4px 20px max(24px, env(safe-area-inset-bottom));
+}
+.accountPanel .primary {
+  margin-top: auto;
+  min-height: 52px;
+  font-weight: 600;
+}
+.accountPanel h2 {
+  margin: 38px 0 4px;
+  font-weight: 600;
+}
+.accountPanel p,
+.buddyList p {
+  color: #655e55;
+  font-weight: 400;
+}
+.settingsForm > .avatar,
+.photoForm > .avatar {
+  margin: 0 auto;
+}
+.changePhoto,
+.uploadPhoto {
+  background: var(--pale);
+  font-weight: 600;
+  border-radius: 16px;
+}
+.changePhoto {
+  font-size: 13px;
+  width: 147px;
+  min-height: 36px;
+  margin: 12px auto 27px;
+}
+.settingsForm strong {
+  font-weight: 600;
+}
+.nameField,
+.idField {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  overflow-wrap: anywhere;
+  min-height: 52px;
+  border-radius: 15px;
+  padding: 10px 15px;
+  margin-top: 6px;
+  text-align: left;
+}
+.nameField {
+  font-size: 15px;
+  background: white;
+  border: 1px solid #e6e0d9;
+  margin-bottom: 21px;
+}
+.idField {
+  background: #f2efea;
+  min-height: 50px;
+}
+.settingsForm p {
+  font-size: 13px;
+}
+.accountTags {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px 7px;
+  margin: 15px 0 26px;
+}
+.accountTags button {
+  border: 1px solid #e6e0d9;
+  border-radius: 16px;
+  background: white;
+  font-size: 13px;
+  font-weight: 600;
+  min-height: 37px;
+}
+.accountTags button[aria-pressed='true'] {
+  background: var(--honey);
+  border-color: transparent;
+}
+.accountPanel .nameForm {
+  padding-top: 30px;
+}
+.nameForm label {
+  font-size: 16px;
+  font-weight: 600;
+}
+.nameForm input {
+  height: 58px;
+  margin: 14px 0;
+  font-weight: 400;
+}
+.nameForm p {
+  margin-bottom: 25px;
+}
+.accountPanel .photoForm {
+  padding-top: 15px;
+}
+.photoForm input[hidden] {
+  display: none;
+}
+.photoForm > .avatar {
+  width: 186px;
+  height: 186px;
+  margin: 49px auto 33px;
+  font-size: 105px;
+}
+.uploadPhoto {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 17px;
+  font-size: 15px;
+  min-height: 52px;
+}
+.photoForm h2 {
+  margin: 47px 0 23px;
+  font-size: 17px;
+}
+.emojis {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.emojis button {
+  border-radius: 50%;
+  aspect-ratio: 1;
+  font-size: clamp(28px, 11vw, 42px);
+  background: #fff0c9;
+}
+.emojis button:nth-child(2) {
+  background: #ffe4dc;
+}
+.emojis button:nth-child(3) {
+  background: #d7f2ee;
+}
+.emojis button:nth-child(4) {
+  background: #e8e2ff;
+}
+.emojis button[aria-pressed='true'] {
+  outline: 2px solid #835100;
+}
+.restore {
+  font-size: 13px;
+  text-decoration: underline;
+  margin-bottom: 18px;
+}
+.buddyList > p {
+  margin-bottom: 27px;
+}
+.buddy,
+.historyCard {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 94px;
+  border: 1px solid #e9e1d7;
+  border-radius: 17px;
+  background: white;
+  padding: 10px 13px;
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+.buddy .crop {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  flex: none;
+}
+.buddy button {
+  margin-left: auto;
+  width: 40px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+}
+.buddy small,
+.historyCard small,
+.buddyList > small {
+  font-weight: 400;
+  white-space: pre-wrap;
+  margin-top: 6px;
+}
+.historyPage {
+  padding-top: 4px;
+}
+.world {
+  background: #e1f1f5;
+  border-radius: 18px;
+  overflow: hidden;
+  padding-bottom: 12px;
+}
+.worldFrame {
+  overflow: hidden;
+  position: relative;
+  aspect-ratio: 335/184;
+}
+.worldCanvas {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.worldCanvas:focus-visible {
+  outline: 2px solid #2772db;
+  outline-offset: -3px;
+}
+.worldCanvas:active {
+  cursor: grabbing !important;
+}
+.worldControls {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  display: grid;
+  padding: 2px;
+  border-radius: 14px;
+  background: white;
+  box-shadow: 0 2px 6px #21334424;
+}
+.worldControls button {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  font-size: 23px;
+  line-height: 1;
+  touch-action: manipulation;
+}
+.worldControls button + button {
+  border-top: 1px solid #e4e6e9;
+}
+.worldControls button:disabled {
+  opacity: 0.34;
+}
+.world img {
+  max-width: none;
+  position: absolute;
+  top: 3.26%;
+  width: 100%;
+  height: auto;
+}
+.mapLeaders {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  stroke: #425955;
+  stroke-width: 0.8;
+}
+.world [data-status='Visited'] {
+  --pin: var(--honey);
+}
+.world [data-status='Upcoming'] {
+  --pin: #2772db;
+}
+.world [data-status='No date'] {
+  --pin: #727985;
+}
+.world [data-status='Visited and upcoming'] {
+  --pin: linear-gradient(90deg, var(--honey) 50%, #2772db 50%);
+}
+.world i {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: var(--pin);
+  width: 2.8%;
+  aspect-ratio: 1;
+  border: 1px solid white;
+  box-shadow: 0 0 0 0.6px #364650;
+}
+.mapLegend {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 0;
+}
+.mapLegend span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.towns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 8px 10px 0;
+}
+.towns a {
+  flex: none;
+  min-width: calc((100% - 8px) / 3);
+  min-height: 37px;
+  border-radius: 16px;
+  background: white;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 10px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.mapLegend span:before,
+.towns a:before {
+  content: '';
+  border-radius: 50%;
+  width: 9px;
+  height: 9px;
+  background: var(--pin);
+}
+.historyPage h2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 21px;
+  font-weight: 600;
+  margin: 26px 0 20px;
+}
+.historyPage h2:first-of-type {
+  margin-top: 74px;
+}
+.historyPage h2 small {
+  font-weight: 400;
+  font-size: 13px;
+}
+.historyCard {
+  min-height: 114px;
+  padding: 10px;
+  margin-bottom: 14px;
+  gap: 15px;
+  overflow-wrap: anywhere;
+}
+.historyCard > .crop,
+.historyCard > img {
+  width: 92px;
+  height: 92px;
+  border-radius: 13px;
+  flex: none;
+  object-fit: cover;
+}
+.historyCard time {
+  display: block;
+  font-weight: 500;
+  font-size: 13px;
+  color: #655e55;
+  margin-top: 10px;
+}
+.historyCard div {
+  flex: 1;
+}
+.historyCard {
+  padding-right: 17px;
+}
+.archiveDay {
+  display: flex;
+  align-items: center;
+}
+.community .switch {
+  margin-bottom: 16px;
+}
+.community .pastMembers {
+  overflow: auto;
+  flex: 1;
+  min-height: 0;
+  padding-bottom: 10px;
+}
+.pastMembers h3 {
+  margin: 12px 0 6px;
+  font-size: 19px;
+}
+.pastMembers > div {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  min-height: 108px;
+  border-bottom: 1px solid #e9e1d7;
+  font-weight: 600;
+  font-size: 16px;
+}
+.pastMembers b {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  background: var(--pale);
+  border-radius: 50%;
+}
+.pastMembers small {
+  font-weight: 500;
+  font-size: 13px;
+  margin-top: 6px;
+}
+@media (max-width: 360px) {
+  .accountTags button {
+    font-size: 11px;
+  }
+  .towns a {
+    padding: 0 6px;
+    font-size: 12px;
+  }
+  .historyCard > .crop,
+  .historyCard > img {
+    width: 72px;
+    height: 72px;
+  }
+  .buddy {
+    gap: 9px;
+  }
+  .buddy small {
+    font-size: 11px;
+  }
+}
+@media (max-height: 700px) {
+  .profilePage .profileLinks {
+    margin-top: 30px;
+  }
+  .historyPage h2:first-of-type {
+    margin-top: 26px;
+  }
+  .photoForm > .avatar {
+    width: 125px;
+    height: 125px;
+    font-size: 70px;
+    margin: 16px auto;
+  }
+  .photoForm h2 {
+    margin: 16px 0;
+  }
+  .accountPanel .primary {
+    position: sticky;
+    bottom: 8px;
+  }
+}

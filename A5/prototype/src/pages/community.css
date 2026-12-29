@@ -1,0 +1,189 @@
+.favoriteTabs {
+  display: flex;
+  gap: 11px;
+  margin: -7px 0 23px;
+}
+.favoriteTabs button {
+  flex: 1;
+  background: white;
+  border: 1px solid #e9e1d7;
+  border-radius: 16px;
+  height: 42px;
+  font-weight: 600;
+}
+.favoriteTabs button[aria-pressed='true'] {
+  background: var(--honey);
+  border-color: transparent;
+}
+.favorites .discoverGrid {
+  margin: 0 0 18px;
+}
+.favorites .heart[aria-pressed='true'] {
+  background: var(--pale);
+}
+.favorites a.outline {
+  display: grid;
+  place-items: center;
+  font-weight: 600;
+}
+.discoverGrid small {
+  white-space: pre-wrap;
+}
+.community {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 530px;
+}
+.community > * {
+  flex: none;
+}
+.community .tripTitle header {
+  width: 40px;
+  height: 40px;
+}
+.community header button {
+  inset: 0;
+}
+.community .heart {
+  margin-left: auto;
+  flex: none;
+}
+.community h2 {
+  margin: 11px 20px 16px;
+  height: 46px;
+  line-height: 46px;
+  font-size: 15px;
+  text-align: center;
+  border-bottom: 1px solid var(--line);
+}
+
+.community h2 {
+  padding-right: calc((100% - 40px) * 0.55);
+  background: linear-gradient(#191919, #191919) no-repeat left bottom/45% 2px;
+}
+.community .oneDay {
+  margin: 0 20px;
+  width: 62px;
+  background: var(--honey);
+  font-size: 13px;
+  border-radius: 13px;
+  text-align: center;
+  line-height: 34px;
+}
+.community .timeline {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  margin: 9px 0 0;
+  padding: 10px 20px 0;
+  scrollbar-width: thin;
+}
+.community .visit {
+  min-height: 113px;
+  padding: 0;
+}
+.community .visit:not(:last-child):before {
+  content: '';
+  position: absolute;
+  left: 46px;
+  top: 16px;
+  bottom: -16px;
+  border-left: 1px solid #ddd;
+}
+.community .visitCard small {
+  font-size: 12px;
+  margin-top: 4px;
+  font-weight: 400;
+}
+.community .visitCard small:last-child {
+  color: #3a414a;
+  font-weight: 500;
+}
+.community .leg {
+  height: 28px;
+  padding-left: 12px;
+  color: #59636b;
+  font-weight: 400;
+}
+.community .routeMap span {
+  display: none;
+}
+.community .routeMap button {
+  width: 25px;
+  height: 25px;
+  background: #273440;
+  font-size: 12px;
+}
+.routeMap .routeSegment {
+  object-fit: fill;
+  pointer-events: none;
+}
+.community .nextBar {
+  padding: 10px 20px max(22px, env(safe-area-inset-bottom));
+  background: var(--cream);
+  border: none;
+}
+.community .nextBar .primary {
+  font-size: 15px;
+}
+@media (max-height: 700px) {
+  .community .tripTitle {
+    min-height: 64px;
+    padding-block: 6px;
+  }
+  .community h2 {
+    margin-block: 2px 6px;
+    height: 35px;
+    line-height: 35px;
+  }
+  .community .nextBar {
+    padding-block: 8px;
+  }
+}
+@media (max-width: 355px) {
+  .discoverGrid small {
+    font-size: 10px;
+    white-space: normal;
+  }
+  .discoverGrid strong {
+    font-size: 14px;
+  }
+  .discoverGrid .heart {
+    right: 0;
+    bottom: 2px;
+    width: 30px;
+    height: 30px;
+  }
+  .community .visitCard strong {
+    font-size: 12px;
+  }
+}
+
+.routeMap .connection {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.itinerary .routeMap[data-city='Paris'] small {
+  left: 5px;
+  right: auto;
+  pointer-events: none;
+}
+.itinerary .routeMap[data-city='Florence'] small {
+  top: 3px;
+  bottom: auto;
+  pointer-events: none;
+}
+.community .routeMap small {
+  top: 3px;
+  bottom: auto;
+  left: 5px;
+  right: auto;
+  pointer-events: none;
+}
+.community .routeMap .mapBase {
+  object-fit: fill;
+}

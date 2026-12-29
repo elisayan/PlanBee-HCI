@@ -1,0 +1,6 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="25" height="25" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="ticket">
+<path id="Vector" d="M3.125 5.20833H21.875V10.4167C21.3225 10.4167 20.7926 10.6362 20.4019 11.0269C20.0112 11.4176 19.7917 11.9475 19.7917 12.5C19.7917 13.0525 20.0112 13.5824 20.4019 13.9731C20.7926 14.3638 21.3225 14.5833 21.875 14.5833V19.7917H3.125V14.5833C3.67753 14.5833 4.20744 14.3638 4.59814 13.9731C4.98884 13.5824 5.20833 13.0525 5.20833 12.5C5.20833 11.9475 4.98884 11.4176 4.59814 11.0269C4.20744 10.6362 3.67753 10.4167 3.125 10.4167V5.20833Z" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" stroke="#26231F"/>
+<path id="Vector_2" d="M15.625 5.20833V7.29167M15.625 11.4583V13.5417M15.625 17.7083V19.7917" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" stroke="#26231F"/>
+</g>
+</svg>

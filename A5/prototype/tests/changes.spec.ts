@@ -1,0 +1,138 @@
+import { test, expect, type Page } from '@playwright/test'
+async function create(page: Page, group = false) {
+  await page.goto('/#plan')
+  await page.getByText('Rome', { exact: true }).click()
+  await page.getByLabel('Increase days').click()
+  const next = page.getByText('Next page')
+  await next.click()
+  await page.getByText(group ? 'Group trip' : 'Solo trip').click()
+  await next.click()
+  if (group) {
+    await page.getByText('Invite PlanBee friends').click()
+    await page.getByRole('button', { name: /Maya/ }).click()
+    await page.getByText('Invite (1)').click()
+    await page.getByText('Done').click()
+    await page.getByText('Review group preferences').click()
+    await page.getByText('Generate itinerary').click()
+  }
+  await expect(page.locator('.visit').first()).toBeVisible()
+}
+test('Solo weather change, persistent result and undo', async ({
+  page,
+}, info) => {
+  await create(page)
+  await page.getByText('Find alternatives').click()
+  await page.evaluate(() =>
+    Promise.all([...document.images].map((img) => img.decode())),
+  )
+  await page.screenshot({ path: info.outputPath('problems.png') })
+  await page.getByText('Weather', { exact: true }).click()
+  await page.getByText('Discuss with Bee').first().click()
+  await page.screenshot({ path: info.outputPath('bee.png') })
+  await page.getByText('Apply change').click()
+  await page.reload()
+  await expect(page.locator('.visit').first()).toContainText(
+    'Capitoline Museums',
+  )
+  await page.getByText('Undo', { exact: true }).click()
+  await expect(page.locator('.visit').first()).toContainText('Colosseum')
+})
+test('Vote persists and needs consent before changing the schedule', async ({
+  page,
+}, info) => {
+  await create(page, true)
+  await page.getByText('Edit', { exact: true }).click()
+  const original = await page.locator('.visitCard strong').first().innerText()
+  await page.getByLabel('Ask Bee about ' + original).click()
+  await page.screenshot({ path: info.outputPath('popup.png') })
+  await page.getByText('Something indoors').click()
+  await page.getByText('Put it to a vote').click()
+  await page.screenshot({ path: info.outputPath('vote.png') })
+  await page.reload()
+  await expect(page.locator('.visitCard strong').first()).toHaveText(original)
+  await page.getByText('Review', { exact: true }).click()
+  await page.getByText('Keep original').click()
+  await expect(page.locator('.visitCard strong').first()).toHaveText(original)
+  await page.getByText('Find alternatives').click()
+  await page.getByText('Weather', { exact: true }).click()
+  await page.getByText('Discuss with Bee').first().click()
+  await page.getByText('Put it to a vote').click()
+  await page.getByText('Approve change').click()
+  await expect(page.locator('.visitCard strong').first()).toHaveText(
+    'Capitoline Museums',
+  )
+})
+test('Bee chat understands a delay on day two and changes only that day', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 568 })
+  await create(page)
+  await page.getByRole('button', { name: 'Day 2' }).click()
+  await page.getByLabel('Bee Assistant').click()
+  await page.getByLabel('Message', { exact: true }).fill('I am running late')
+  await page.getByLabel('Send', { exact: true }).click()
+  await page.getByText('Apply change').click()
+  await expect(page.locator('.days [aria-pressed=true]')).toHaveText('Day 2')
+  await expect(page.locator('time').nth(1)).toHaveText('11:00')
+  await page.getByRole('button', { name: 'Day 1' }).click()
+  await expect(page.locator('time').nth(1)).toHaveText('11:30')
+})
+test('Removing a visit clears its pending vote', async ({ page }) => {
+  await create(page, true)
+  await page.getByText('Find alternatives').click()
+  await page.getByText('Weather', { exact: true }).click()
+  await page.getByText('Discuss with Bee').first().click()
+  await page.getByText('Put it to a vote').click()
+  await page.reload()
+  await page.getByText('Back to schedule').click()
+  await expect(page.getByText('Review', { exact: true })).toBeVisible()
+  await page.getByText('Edit', { exact: true }).click()
+  await page.getByText('Remove', { exact: true }).first().click()
+  await page.getByRole('button', { name: /Remove .+\?/ }).click()
+  await page.reload()
+  await expect(page.locator('.visit').first()).toBeVisible()
+  await expect(page.getByText('Review', { exact: true })).toHaveCount(0)
+})
+
+test('Schedule confirmations expire after ten seconds and Undo remains in Edit', async ({
+  page,
+}) => {
+  await create(page)
+  await page.getByText('Find alternatives').click()
+  await page.getByText('Weather', { exact: true }).click()
+  await page.getByText('Discuss with Bee').first().click()
+  await page.clock.install()
+  await page.clock.pauseAt(new Date(Date.now() + 3000))
+  await page.getByText('Apply change').click()
+  const status = page.locator('.tripNotice[role=status]')
+  await expect(status).toBeVisible()
+  await page.clock.fastForward(9999)
+  await expect(status).toBeVisible()
+  await page.clock.fastForward(1)
+  await expect(status).toHaveCount(0)
+  await page.reload()
+  await expect(status).toHaveCount(0)
+  await page.getByText('Edit', { exact: true }).click()
+  await page.getByText('Undo last change').click()
+  await expect(page.locator('.visit').first()).toContainText('Colosseum')
+  await page.getByText('Save', { exact: true }).click()
+  await expect(page.getByRole('dialog')).toBeVisible()
+  await page.clock.fastForward(10000)
+  await expect(page.getByRole('dialog')).toHaveCount(0)
+  await expect(page.getByText('Saved', { exact: true })).toBeVisible()
+})
+test('Vote banner expires without closing the vote', async ({ page }) => {
+  await create(page, true)
+  await page.getByText('Find alternatives').click()
+  await page.getByText('Weather', { exact: true }).click()
+  await page.getByText('Discuss with Bee').first().click()
+  await page.getByText('Put it to a vote').click()
+  await page.reload()
+  await page.clock.install()
+  await page.getByText('Back to schedule').click()
+  await expect(page.locator('.tripNotice')).toBeVisible()
+  await page.clock.fastForward(10000)
+  await expect(page.locator('.tripNotice')).toHaveCount(0)
+  await page.getByText('Review group vote').click()
+  await expect(page.getByText('Approve change')).toBeVisible()
+})
